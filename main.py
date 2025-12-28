@@ -1,0 +1,1 @@
+print("Basic contact book CLI application.")
