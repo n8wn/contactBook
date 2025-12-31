@@ -29,17 +29,18 @@ def clear_console():
 
 
 # this function will add programs to the dictionary contacts
-def addContact(name, phone=None, email=None):
+def addContact(contacts, name, phone=None, email=None):
     contacts[name] = {
         'phone': phone,
         'email': email
     }
 
-def printContacts():
-    print(f"Name: {name}")
-    print(f"  Phone: {details['phone']}")
-    print(f"  Email: {details['email']}")
-    print()
+def printContacts(contacts):
+    for name, details in contacts.items():
+        print(f"Name: {name}")
+        print(f"  Phone: {details['phone']}")
+        print(f"  Email: {details['email']}")
+        print()
 
 def searchContacts(contacts):
     search = ""
@@ -70,8 +71,13 @@ def searchContacts(contacts):
             search += ch
 
 
-def deleteContact():
-    print("Contact to be deleted here")
+def deleteContact(contacts):
+    name = input("Enter contact name to delete: ")
+    if name in contacts:
+        del contacts[name]
+        print(f"{name} deleted.")
+    else:
+        print("Contact not found.")
 
 #def editContact():
 
@@ -100,11 +106,15 @@ def main():
         choice = input(": ")
 
         if choice == "1":
-            addContact()
+            name = input("Contact Name: ")
+            email = input("Contact Email (optional): ")
+            number = input("Contact Phone Number (optional): ")
+            addContact(contacts, name, number, email)
+            print("Contact Added.")
         elif choice == "2":
             searchContacts(contacts)
         elif choice == "3":
-            deleteContact()
+            deleteContact(contacts)
         elif choice == "4":
             print("Exiting...")
             break
@@ -114,3 +124,4 @@ def main():
 if __name__ == "__main__":
     main()
     #searchContacts(contacts)
+1
